@@ -1,0 +1,24 @@
+# secrets
+.env
+*.env
+!*.env.example
+!*.env.template
+secrets/
+*.key
+*.pem
+credentials*.json
+service-account*.json
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# build / ide / logs
+build/
+dist/
+*.log
+.idea/
+.vscode/
+.DS_Store

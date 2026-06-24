@@ -1,0 +1,30 @@
+[Unit]
+Description=Max agent bot (read-only assistant, OpenAI brain via proxy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=maxbot
+Group=maxbot
+WorkingDirectory=/opt/max-agent
+EnvironmentFile=/etc/max-agent/env
+ExecStart=/opt/tgmax-bridge/.venv/bin/python /opt/max-agent/agent_bot.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=max-agent
+
+# Hardening — read-only assistant needs only network; no SSH keys, no vault, no docker.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/max-agent
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target
